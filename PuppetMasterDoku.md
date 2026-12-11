@@ -45,4 +45,60 @@ Im Vergleich zu anderen Funktechnologien bietet ESP-NOW einige entscheidende Vor
 
 ## Format der Übertragbaren Daten  
 
+## Protokoll
+|Funktion   |Funktions Name |Definition                                       |Length   |
+|-----------|---------------|-------------------------------------------------|---------|
+|    1A     |   BtnState    |Gibt an ob die Knöpfe gedrückt sind.             |   1Byte |
+|    1B     |  RotEncState  |Gibt an ob die RotaryEncoder gedreht werdem.     |  12Byte |
+|    1C     |   AccValue    |Gibt an welche Werte X,Y und Z haben.            |  12Byte |
+|    2A     |  ConfigColor  |Konfiguriert die Farbe der LED.                  |   6Byte |
+|    2B     |    SetData    |Setzt welche LED leuchten(1) ind welche nicht(0).|   8Byte |
+|    2C     |   SetDisplay  |                                                 | 192Byte |
+|    3A     |  SetServoDeg  |Setzt den Grad der Servos.                       |   8Byte |
+|    4A     |   Set14Seg    |Setzt den Text (4Buchstaben).                    |   4Byte |
+|    5A     |  SingleTone   |                                                 |   ?Byte |
+|    5B     | MultipleTone  |                                                 |   ?Byte |
+
+ESP32-S3 -> little Endian
+
+|BtnState    | Bit Position |
+|------------|--------------|
+|BtnCenter   | 0x01         |
+|BtnUp       | 0x02         |
+|BtnRigth    | 0x04         |
+|BtnDown     | 0x08         |
+|BtnLeft     | 0x10         |
+|BtnREMiddle | 0x20         |
+|BtnRELeft   | 0x40         |
+|BtnRERight  | 0x80         |
+
+|RotEncState |Addr    | Datebtyp | Datenlänge |
+|------------|--------|----------|------------|
+|Left        | 0      | int32_t  |  4Byte     |
+|Middle      | 4      | int32_t  |  4Byte     |
+|Right       | 8      | int32_t  |  4Byte     |
+
+|AccValue    |Addr    | Datebtyp | Datenlänge |
+|------------|--------|----------|------------|
+|X           | 0      | float    |  4Byte     |
+|Y           | 4      | float    |  4Byte     |
+|Z           | 8      | float    |  4Byte     |
+
+|ConfigColor     |Addr    | Datebtyp | Datenlänge |
+|----------------|--------|----------|------------|
+|red             | 0      | byte     |  1Byte     |
+|green           | 1      | byte     |  1Byte     |
+|blue            | 2      | byte     |  1Byte     |
+|background_red  | 3      | byte     |  1Byte     |
+|background_green| 4      | byte     |  1Byte     |
+|background_blue | 5      | byte     |  1Byte     |
+
+|Set14Seg        |Addr    | Datebtyp | Datenlänge |
+|----------------|--------|----------|------------|
+|red             | 0      | char     |  1Byte     |
+|green           | 1      | char     |  1Byte     |
+|blue            | 2      | char     |  1Byte     |
+|background_red  | 3      | char     |  1Byte     |
+
+
 ## Resultat  
